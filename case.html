@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case File | The Midnight Case Files</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Special+Elite&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="vignette"></div>
+
+<nav class="site-nav">
+  <div class="brand"><span class="lamp-dot"></span> THE MIDNIGHT CASE FILES</div>
+  <ul>
+    <li><a href="index.html" data-nav>Home</a></li>
+    <li><a href="cases.html" data-nav class="active">Case Files</a></li>
+  </ul>
+  <button class="music-toggle">♪ Music: Off</button>
+</nav>
+
+<div id="case-root">
+
+  <header class="case-header">
+    <div class="case-num" id="case-num">Case #000</div>
+    <h1 id="case-title">Loading...</h1>
+    <span class="status" id="case-status">Unsolved</span>
+  </header>
+
+  <nav class="case-tabs">
+    <button class="active" data-panel="panel-story">Story</button>
+    <button data-panel="panel-evidence">Evidence Room</button>
+    <button data-panel="panel-suspects">Suspects</button>
+    <button data-panel="panel-timeline">Timeline</button>
+    <button data-panel="panel-verdict">Final Verdict</button>
+  </nav>
+
+  <section class="case-panel active" id="panel-story">
+    <div class="story-sheet">
+      <p class="typewriter-line" id="story-text"></p>
+    </div>
+  </section>
+
+  <section class="case-panel" id="panel-evidence">
+    <div class="section-head" style="padding-top:0">
+      <div class="eyebrow">Examine Closely</div>
+      <h2>Evidence Board</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="corkboard" id="evidence-board"></div>
+  </section>
+
+  <section class="case-panel" id="panel-suspects">
+    <div class="section-head" style="padding-top:0">
+      <div class="eyebrow">Persons of Interest</div>
+      <h2>Suspects</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="suspect-grid" id="suspect-grid"></div>
+  </section>
+
+  <section class="case-panel" id="panel-timeline">
+    <div class="section-head" style="padding-top:0">
+      <div class="eyebrow">Order of Events</div>
+      <h2>Timeline</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="timeline" id="timeline-list"></div>
+  </section>
+
+  <section class="case-panel" id="panel-verdict">
+    <div class="section-head" style="padding-top:0">
+      <div class="eyebrow">Deliver Your Judgement</div>
+      <h2>Final Verdict</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="verdict-box">
+      <p class="prompt-line">Based on the evidence, suspects, and timeline — who committed the crime?</p>
+      <div class="suspect-choice-grid" id="suspect-choice-grid"></div>
+      <button class="verdict-submit" id="verdict-submit" disabled>Submit Verdict</button>
+
+      <div class="verdict-result" id="verdict-result">
+        <div class="outcome" id="verdict-outcome"></div>
+        <div class="culprit-name" id="verdict-culprit"></div>
+        <p class="explain" id="verdict-explain"></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>© 1948 — THE MIDNIGHT CASE FILES BUREAU · Developed by Musfira Sikander</footer>
+
+<!-- clue modal -->
+<div class="clue-modal-bg" id="clue-modal-bg">
+  <div class="clue-modal">
+    <button class="close-x" id="clue-modal-close">✕ close</button>
+    <div class="clue-type" id="clue-modal-type"></div>
+    <div class="icon-box" id="clue-modal-icon" style="width:100%;aspect-ratio:4/3;background:var(--paper-dark);display:flex;align-items:center;justify-content:center;margin:.6rem 0;"></div>
+    <h3 id="clue-modal-label"></h3>
+    <p>Filed as material evidence. Cross-reference with suspect alibis and the case timeline before drawing conclusions.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
